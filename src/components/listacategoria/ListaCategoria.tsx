@@ -1,27 +1,28 @@
 
-import {useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { SyncLoader } from "react-spinners";
 import type Categoria from "../../models/Categoria";
 import CardCategoria from "../categoria/cardcategoria/CardCategoria";
 import { buscar } from "../../services/Service";
+import { ToastAlerta } from "../../utils/ToastAlerta";
 
 function ListaCategoria() {
 
-    // const navigate = useNavigate();
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [categorias, setCategorias] = useState<Categoria[]>([]);
 
     useEffect(() => {
         buscarCategoria()
-    }, []);
+    }, [categorias.length]);
 
     async function buscarCategoria() {
         try {
             setIsLoading(true)
-
             await buscar('/categorias', setCategorias)
+            ToastAlerta("Categorias carregadas com sucesso", "info");
         } catch (error: any) {
-            if (error.toString().includes('401')) 
+            if (error.toString().includes('401'))
+                ToastAlerta("Erro ao carregar categorias", "erro");
         } finally {
             setIsLoading(false);
         }
@@ -41,6 +42,7 @@ function ListaCategoria() {
                             Nenhuma categoria foi encontrada!
                         </span>
                     )}
+
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {
                             categorias.map((categoria) => (
