@@ -13,7 +13,7 @@ function ListaCategoria() {
 
     useEffect(() => {
         buscarCategoria()
-    }, [categorias.length]);
+    }, []);
 
     async function buscarCategoria() {
         try {

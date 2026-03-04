@@ -6,7 +6,7 @@ function Navbar() {
         <> 
             <div className="w-full flex justify-center py-4 bg-indigo-900 text-white">
                 <div className="container flex justify-between text-lg mx-8">
-                    <Link to="/home" className="text-2xl font-bold">Farmácia Digital</Link>
+                    <Link to="/" className="text-2xl font-bold">Farmácia Digital</Link>
                     
                     <div className="flex gap-10">
                         <Link to='/categorias' className="hover:underline">Lista Categorias</Link>

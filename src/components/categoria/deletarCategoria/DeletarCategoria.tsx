@@ -51,7 +51,7 @@ function DeletarCategoria() {
 
     return(
         <div className="container w-1/3 mx-auto">
-            <h1 className="text-4xl text-center my-4">Deletar categoria</h1>
+            <h1 className="text-4xl text-center my-4 font-bold">Deletar categoria</h1>
             <p className="text-center font-semibold mb-4">Você tem certeza que deseja apagar a categoria a seguir?</p>
 
             <div className="border flex flex-col rounded-2xl overflow-hidden justify-between">
